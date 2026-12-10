@@ -23,33 +23,57 @@ public:
         // vector<vector<int>> dp(n,vector<int>(target+1,-1));
         // int res=findsum(n-1,target/2,nums,dp);
 
-        vector<vector<int>> dp(n,vector<int>(target/2+1,0));
 
-        for(int i=0;i<n;i++){
-            dp[i][0]=1;
-        }
+        //---------- bottom-up-approach----------//
 
-        if(nums[0]<=target/2) dp[0][nums[0]]=1;
-
-        for(int i=1;i<n;i++){
-            for(int j=1;j<=target/2;j++){
-                if(j-nums[i]>=0){
-                    dp[i][j]=dp[i-1][j] || dp[i-1][j-nums[i]];
-                }else{
-                    dp[i][j]=dp[i-1][j];
-                }
-            }
-        }
+        // vector<vector<int>> dp(n,vector<int>(target/2+1,0));
 
         // for(int i=0;i<n;i++){
-        //     for(int j=0;j<target/2+1;j++){
-        //         cout<<dp[i][j]<<" ";
-        //     }
-        //     cout<<endl;
+        //     dp[i][0]=1;
         // }
-        return dp[n-1][target/2];
+
+        // if(nums[0]<=target/2) dp[0][nums[0]]=1;
+
+        // for(int i=1;i<n;i++){
+        //     for(int j=1;j<=target/2;j++){
+        //         if(j-nums[i]>=0){
+        //             dp[i][j]=dp[i-1][j] || dp[i-1][j-nums[i]];
+        //         }else{
+        //             dp[i][j]=dp[i-1][j];
+        //         }
+        //     }
+        // }
+
+     
+
+        // return dp[n-1][target/2];
 
 
+        //------------- Improve space complexity ------------
+
+        int sum=target/2;
+
+        vector<int> prev(sum+1,0);
+
+        prev[0]=1;
         
+        if(nums[0]<=sum) prev[nums[0]]=1;
+
+        for(int i=1;i<n;i++){
+            vector<int> curr(sum+1,0);
+            curr[0]=1;
+            for(int j=1;j<=sum;j++){
+                if(j-nums[i]>=0){
+                    curr[j]=prev[j]|| prev[j-nums[i]];
+                }else{
+                    curr[j]=prev[j];
+                }
+            }
+
+            prev=curr;
+        }
+
+
+        return prev[sum];
     }
 };
