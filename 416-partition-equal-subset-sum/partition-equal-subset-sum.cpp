@@ -49,31 +49,52 @@ public:
         // return dp[n-1][target/2];
 
 
-        //------------- Improve space complexity ------------
+        //------------- Improve space complexity with two vector  ------------
+
+        // int sum=target/2;
+
+        // vector<int> prev(sum+1,0);
+
+        // prev[0]=1;
+        
+        // if(nums[0]<=sum) prev[nums[0]]=1;
+
+        // for(int i=1;i<n;i++){
+        //     vector<int> curr(sum+1,0);
+        //     curr[0]=1;
+        //     for(int j=1;j<=sum;j++){
+        //         if(j-nums[i]>=0){
+        //             curr[j]=prev[j]|| prev[j-nums[i]];
+        //         }else{
+        //             curr[j]=prev[j];
+        //         }
+        //     }
+
+        //     prev=curr;
+        // }
+
+
+        // return prev[sum];
+
+        /// improve a space complexity with one vector
 
         int sum=target/2;
 
-        vector<int> prev(sum+1,0);
+        vector<int> curr(sum+1,0);
+        curr[0]=1;
 
-        prev[0]=1;
-        
-        if(nums[0]<=sum) prev[nums[0]]=1;
+        if(nums[0]<=sum) curr[nums[0]]=1;
+
 
         for(int i=1;i<n;i++){
-            vector<int> curr(sum+1,0);
             curr[0]=1;
-            for(int j=1;j<=sum;j++){
+            for(int j=sum;j>=0;j--){
                 if(j-nums[i]>=0){
-                    curr[j]=prev[j]|| prev[j-nums[i]];
-                }else{
-                    curr[j]=prev[j];
+                    curr[j]=curr[j] || curr[j-nums[i]];
                 }
             }
-
-            prev=curr;
         }
 
-
-        return prev[sum];
+        return curr[sum];
     }
 };
