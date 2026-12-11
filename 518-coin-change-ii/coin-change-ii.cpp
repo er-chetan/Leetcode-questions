@@ -8,8 +8,8 @@ public:
         vector<unsigned long long> curr(amount+1,0);
         curr[0]=1;
 
-        for(long long i=1;i<=n;i++){
-            for(long long j=1;j<=amount;j++){
+        for(int i=1;i<=n;i++){
+            for(int j=1;j<=amount;j++){
                 if(j-coins[i-1]>=0){
                     curr[j]=curr[j] + curr[j-coins[i-1]];
                 }
