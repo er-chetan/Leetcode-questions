@@ -13,9 +13,7 @@ public:
         for(int i=0;i<n-1;i++){
             total=total-nums[i];
             prefix=prefix+nums[i];
-            // cout<<total/(n-i-1)<<endl;
             int avrg=abs((total/(n-i-1))-(prefix/(i+1)));
-            // cout<<"index = "<<i<<" avrg = "<<avrg<<endl;
             if(avrg<mini){
                 idx=i;
                 mini=avrg;
@@ -28,7 +26,6 @@ public:
             mini=avrg;
         }
 
-        // cout<<mini;
 
         return idx;
     }
