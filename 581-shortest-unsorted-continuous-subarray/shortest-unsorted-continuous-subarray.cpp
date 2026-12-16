@@ -15,7 +15,7 @@ public:
             }
         }
 
-        for(int i=n-1;i>=0;i--){
+        for(int i=max_idx;i>=0;i--){
             if(nums[i]<=suff_min){
                 suff_min=nums[i];
             }else{
