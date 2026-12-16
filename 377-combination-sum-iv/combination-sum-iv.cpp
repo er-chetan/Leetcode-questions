@@ -13,7 +13,7 @@ public:
     // }
     int combinationSum4(vector<int>& nums, int target) {
             int n=nums.size();
-            vector<long long> dp(target+1,-1);
+            vector<long long> dp(target+1,0);
 
             dp[0]=1;
 
