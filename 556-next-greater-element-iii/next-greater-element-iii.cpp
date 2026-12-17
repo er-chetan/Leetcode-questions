@@ -31,12 +31,12 @@ public:
 
         sort(remstr.begin(),remstr.end());
 
-        int f=remstr.find(ans[idx]);// FIRST INDEX OF IDX
+        int f=remstr.find(ans[idx]);// FIRST INDEX OF IDX after sort
         
         for(int i=f;i<remstr.size();i++){
             if(remstr[f]<remstr[i]){
                 f=i;
-                break;
+                break; // may f is repeated after sort becuase idx element same in backward of rems
             }
         }
 
