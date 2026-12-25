@@ -19,7 +19,7 @@ public:
             }
             
 
-            cout<<power<<" "<<count<<endl;
+            // cout<<power<<" "<<count<<endl;
             
         }
 
